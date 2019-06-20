@@ -73,3 +73,15 @@ graph.edge("A", "B")
 ```
 
 This implies that vertex cannot have an "id" property and edge cannot have a "to" or "from" property any longer. Or that these are properties of the elements that must always exist. Should these properties be in the property map?
+
+### as fluent method calls
+
+```
+graph.edge("A", "B")
+  // change vertex id of A to C and changes all edges to use C endpoint instead of A. A is now C in graph.
+  .vertexChangeId("A", "C")
+  //changes "from" endpoint back to A. A needs to be created first. C still exists.
+  .edgeChangeFrom("C", "B", "A")
+  //changes "to" endpoint to "D". D is created. B still exists.
+  .edgeChangeTo("A", "B", "D");
+```
