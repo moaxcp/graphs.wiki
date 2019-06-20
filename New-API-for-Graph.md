@@ -1,8 +1,10 @@
+# make edge and vertex methods fluent (by returning the Graph)
+
 Right now:
 
 ```
-graph.vertex("A");
-graph.edge("A", "B");
+Vertex a = graph.vertex("A");
+Vertex b = graph.edge("A", "B");
 ```
 
 To make this fluent instead of returning a vertex or edge these methods need to return the graph.
