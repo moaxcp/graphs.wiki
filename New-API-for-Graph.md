@@ -50,4 +50,26 @@ Maybe all options should be implemented.
 
 May work for the fluent dsl.
 
+# Persistent data structure
+
 Returning graph in these methods will allow for a fluent api but it may also make it possible to create "persistent" graphs which are immutable. This would allow for GraphEvent to pass in the graph so each event subscription can get an immutable snapshot of the graph at that point in time.
+
+The vertex and edge methods in graph would need to become the only way to create new versions of the graph. This would mean the methods in Vertex and Edge which mutate the graph and add properties would need to be removed.
+
+New methods would be needed for changing the vertex id and changing `to` and `from` of edges.
+
+## how to change vertex id and edge endpoints
+
+### as properties of in vertex and edge methods
+
+```
+graph.edge("A", "B")
+  // change vertex id of A to C and changes all edges to use C endpoint instead of A. A is no longer in graph.
+  .vertex("A", "id", "C")
+  //changes from back to A. A needs to be created first. C still exists with old properties.
+  .edge("C", "B", "from", "A")
+  //changes to endpoint to "D". D is created. B still exists.
+  .edge("A", "B", "to", "D");
+```
+
+This implies that vertex cannot have an "id" property and edge cannot have a "to" or "from" property any longer. Or that these are properties of the elements that must always exist. Should these properties be in the property map?
