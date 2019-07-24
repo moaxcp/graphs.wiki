@@ -46,6 +46,12 @@ Graph<String> graph = directed.vertex("A");
 
 These methods allow for different types of method chaining when creating a `Graph`.
 
+`findVertex` will not modify the graph if the vertex does not exist. It allow clients to search for a vertex.
+
+----
+
+----
+
 == edge methods
 
 Edge methods use the same concepts as vertex methods. Edges can only be created using edge methods on a graph object. Once an edge is created it cannot be used in another graph. Edges cannot be shared between graphs. If an edge is removed it cannot be modified or used to modify the graph. Edge methods are designed to be declarative. If an edge already exists then the graph may not change. Like vertex there are two groups of edge methods. `getEdge` and `edge`. `getEdge` returns the edge while `edge` returns the graph.
