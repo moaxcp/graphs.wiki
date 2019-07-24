@@ -10,5 +10,14 @@ A directed graph is a graph where edges have direction.
 
 ----
 Graph<String> graph = new DirectedGraph<>("directed");
-graph.getVertex("A").connectsTo("B");
+graph.getVertex("A").connectsTo("B").connectsTo("C");
+graph.edge("A", "E")
+    .edge("E", "C");
+graph.getVertex("C").connectsFrom("B").connectsTo("D");
+----
+
+= Creating a directed graph with properties
+
+----
+Graph<String> graph = new DirectedGraph<>("directed");
 ----
