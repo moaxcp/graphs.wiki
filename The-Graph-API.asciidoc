@@ -29,6 +29,14 @@ Edges have an optional id which may be set after creating an edge using an `edge
 graph.edge("A", "B").id("id");
 ----
 
+== graph properties
+
+While vertices and edges have properties so do graphs.
+
+----
+grpah.property("name", "value");
+----
+
 == vertex methods
 
 Vertices may only be created from a graph object using `vertex` methods. Once a vertex is created it cannot be used in another graph. The api does not make it possible to share vertex object. If a vertex is removed from the graph it cannot be modified or used to change the graph. Vertex methods are designed to be declarative. If the vertex already exists then the graph may not be changed. There are two groups of vertex methods. `getVertex` and `vertex`. `getVertex` methods return the vertex while `vertex` methods return the graph.
