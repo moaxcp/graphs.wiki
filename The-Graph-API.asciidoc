@@ -9,7 +9,7 @@ var directed = new DirectedGraph<String>();
 
 == ids
 
-The generic parameter represents all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
+The generic parameter represents all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
 
 ----
 var undirected = new UndirectedGraph<String>("undirected");
