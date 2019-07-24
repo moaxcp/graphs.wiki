@@ -1,9 +1,3 @@
-= Grab dependencies from nexus
-
-== gradle
-
-== maven
-
 = Graph
 
 The Graph class represents a property graph. It currently has 2 core implementations: `UndirectedGraph` and `DirectedGraph`. A graph can be created using constructors.
