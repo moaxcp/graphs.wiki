@@ -1,0 +1,14 @@
+= Grab dependencies from nexus
+
+== gradle
+
+== maven
+
+= Creating a directed graph
+
+A directed graph is a graph where edges have direction.
+
+----
+Graph<String> graph = new DirectedGraph<>("directed");
+graph.getVertex("A").connectsTo("B");
+----
