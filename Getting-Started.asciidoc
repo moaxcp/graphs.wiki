@@ -37,14 +37,30 @@ directed.edge("A", "B").id("id");
 
 == vertex methods
 
-Vertices may only be created from a graph reference using `vertex` methods. Once a vertex is created it cannot be used in another graph. The api does not make it possible to share vertex object. If a vertex is removed from the graph it cannot be modified or used to change the graph. Vertex methods are designed to be declarative. If the vertex already exists then the graph may not be changed. There are two groups of vertex methods. `getVertex` and `vertex`. `getVertex` methods return the vertex while `vertex` methods return the graph.
+Vertices may only be created from a graph object using `vertex` methods. Once a vertex is created it cannot be used in another graph. The api does not make it possible to share vertex object. If a vertex is removed from the graph it cannot be modified or used to change the graph. Vertex methods are designed to be declarative. If the vertex already exists then the graph may not be changed. There are two groups of vertex methods. `getVertex` and `vertex`. `getVertex` methods return the vertex while `vertex` methods return the graph.
 
 ----
-var vertexA = directed.getVertex("A");
-var graph = directed.vertex("A");
+Vertex<String> vertexA = directed.getVertex("A");
+Graph<String> graph = directed.vertex("A");
 ----
 
-These methods allow for different types of method chaining.
+These methods allow for different types of method chaining when creating a `Graph`.
+
+== edge methods
+
+Edge methods use the same concepts as vertex methods. Edges can only be created using edge methods on a graph object. Once an edge is created it cannot be used in another graph. Edges cannot be shared between graphs. If an edge is removed it cannot be modified or used to modify the graph. Edge methods are designed to be declarative. If an edge already exists then the graph may not change. Like vertex there are two groups of edge methods. `getEdge` and `edge`. `getEdge` returns the edge while `edge` returns the graph.
+
+----
+Edge<String> edge = directed.getEdge("A", "B");
+Graph<String> graph = directed.edge("A", "B");
+----
+
+There is also a getEdge method that takes an edge id.
+
+----
+directed.getEdge("A", "B").id("id");
+Optional<Edge<String>> directed.getEdge("id");
+----
 
 === method chaining
 
