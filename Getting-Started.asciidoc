@@ -13,19 +13,40 @@ var undirected= new UndirectedGraph<String>();
 var directed = new DirectedGraph<String>();
 ----
 
-The generic parameter represents all identifier in the graph. `undirected` and `directed` have an optional id that must be a string. The id can be passed into the constructor or set by calling the `id` method.
+== ids
+
+The generic parameter represents all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. In this example `undirected` and `directed` have an optional id that must be a string. The id can be passed into the constructor or set by calling the `id` method.
 
 ----
 var undirected = new UndirectedGraph<String>("undirected");
 directed.id("directed");
 ----
 
-All vertices require and id. Vertices are created using the `vertex` methods on the `Graph` object.
+Vertices require and id which is set when creating a vertex using a `vertex` method on the `Graph` object.
 
 ----
 directed.vertex("A");
 directed.vertex("B");
 ----
+
+Edges have an optional id which may be set after creating an edge using an `edge` method on the `Graph` object.
+
+----
+directed.edge("A", "B").id("id");
+----
+
+== vertex methods
+
+Vertices may only be created from a graph reference using `vertex` methods. Once a vertex is created it cannot be used in another graph. The api does not make it possible to share vertex object. If a vertex is removed from the graph it cannot be modified or used to change the graph. Vertex methods are designed to be declarative. If the vertex already exists then the graph may not be changed. There are two groups of vertex methods. `getVertex` and `vertex`. `getVertex` methods return the vertex while `vertex` methods return the graph.
+
+----
+var vertexA = directed.getVertex("A");
+var graph = directed.vertex("A");
+----
+
+These methods allow for different types of method chaining.
+
+=== method chaining
 
 The methods in `Graph` allow chaining which may help write cleaner code. The above graph can be created with method chaining.
 
