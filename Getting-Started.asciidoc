@@ -49,7 +49,7 @@ These methods allow for different types of method chaining when creating a `Grap
 `findVertex` will not modify the graph if the vertex does not exist. It allow clients to search for a vertex.
 
 ----
-
+Optional<Vertex<String>> optional = directed.findVertex("A");
 ----
 
 == edge methods
@@ -61,17 +61,15 @@ Edge<String> edge = directed.getEdge("A", "B");
 Graph<String> graph = directed.edge("A", "B");
 ----
 
+Similar to `findVertex`, `findEdge` allows a client to safely search for an edge without modifying the graph.
+
+----
+Optional<Edge<String>> optional = directed.findEdge("A", "B");
+----
+
 There is also a getEdge method that takes an edge id.
 
 ----
 directed.getEdge("A", "B").id("id");
 Optional<Edge<String>> directed.getEdge("id");
-----
-
-=== method chaining
-
-The methods in `Graph` allow chaining which may help write cleaner code. The above graph can be created with method chaining.
-
-----
-directed.vertex("A").vertex("B");
 ----
