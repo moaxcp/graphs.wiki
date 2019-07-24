@@ -4,9 +4,9 @@
 
 == maven
 
-= Creating a directed graph
+= Creating a graph
 
-A directed graph is a graph where edges have direction.
+Both directed and undirected graphs are supported. A directed graph is a graph where edges have direction. The order of declaring an edge matters.
 
 ----
 Graph<String> graph = new DirectedGraph<>("directed");
@@ -16,8 +16,46 @@ graph.edge("A", "E")
 graph.getVertex("C").connectsFrom("B").connectsTo("D");
 ----
 
-= Creating a directed graph with properties
+= properties
+
+In this example edges are created with a color property showing a path. Properties allow clients to add extra information to the graph, vertices or edges. There are even vertex and edge properties that are inherited by all elements in the graph.
 
 ----
-Graph<String> graph = new DirectedGraph<>("directed");
+Graph<String> graph = new UndirectedGraph<>("undirected");
+graph.edge("e", "b", Map.of("color", "green"));
+graph.edge("e", "e");
+graph.edge("c", "e", Map.of("color", "green"));
+graph.edge("c", "b");
+graph.edge("a", "b");
+graph.edge("a", "c", Map.of("color", "green"));
 ----
+
+= Events
+
+Events can be sent from `EventGraph` impelentations. When a graph is created or modified an event is fired. This is an example using greenrobot.
+
+First get the dependency
+
+----
+<<<dependency info>>>
+----
+
+Then create the graph.
+
+----
+Consumer<GraphEvent> subscriber = new Consumer<GraphEvent>() {
+    @Subscribe
+    void accept(GraphEvent event) {
+        System.out.println(event);
+    }
+};
+
+EventBus.getDefault().register(subscriber);
+
+Graph<String> graph = new DirectedEventGraph("directedEventGraph", EventBus.getDefault());
+graph.edge("A", "B")
+    .edge("B", "C")
+    .edge("C", "D");
+----
+
+This will result in each event being printed.
