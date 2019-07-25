@@ -56,7 +56,7 @@ Returning graph in these methods will allow for a fluent api but it may also mak
 
 The vertex and edge methods in graph would need to become the only way to create new versions of the graph. This would mean the methods in Vertex and Edge which mutate the graph and add properties would need to be removed.
 
-New methods would be needed for changing the vertex id and changing `to` and `from` of edges.
+New methods would be needed for changing the vertex id and changing `to` and `from` of edges. Methods such as `connectsTo` may need to be removed from `Vertex`.
 
 ## how to change vertex id and edge endpoints
 
