@@ -32,7 +32,7 @@ graph.edge("a", "c", Map.of("color", "green"));
 
 = Events
 
-Events can be sent from `EventGraph` impelentations. When a graph is created or modified an event is fired. This is an example using greenrobot.
+One of the goals in this project is to support events when the graph changes. With an EventGraph any modification to the graph will result in events being sent. The example implemntation sends events to greenrobot's EventBus.
 
 First get the dependency
 
@@ -59,3 +59,5 @@ graph.edge("A", "B")
 ----
 
 This will result in each event being printed.
+
+Events describe the history of the graph as it changes and can be used to recreate and exact copy of a graph. Events can be used with `graphs-graphviz` to visualize the history of the graph.
