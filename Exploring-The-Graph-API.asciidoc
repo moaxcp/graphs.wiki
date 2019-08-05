@@ -114,4 +114,4 @@ graph.getVertex("A").getProperty("color");
 graph.getVertex("A").property("color", "green");
 ----
 
-It is possible to only view the `local` properties of an element by calling the `local()` method.
+It is possible to only view the `local` properties of an element by calling the `local()` method or to view the inherited properties by calling inherited().
