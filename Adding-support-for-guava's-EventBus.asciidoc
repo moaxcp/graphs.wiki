@@ -1,0 +1,5 @@
+Guava's EventBus provides similar functionality to greenrobot. Supporting guava would allow more options for developers that don't need greenrobot's advanced features.
+
+= Move AbstractEventGraph to graphs-core
+
+AbstractEventGraph is tightly coupled to greenrobot. It can be made to work with any EventBus by providing protected `send` methods. These methods will accept an event and allow implementations to handle sending the event. Building events and passing them to these methods will be the job of AbstractEventGraph.
