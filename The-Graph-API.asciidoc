@@ -1,6 +1,6 @@
 = Graph
 
-The Graph class represents a property graph. It currently has 2 core implementations: `UndirectedGraph` and `DirectedGraph`. A graph can be created using constructors.
+The Graph class represents a property graph. It currently has 2 core implementations: `UndirectedGraph` and `DirectedGraph`. There are also implementations which support greenrobot's EventBus. A graph can be created using constructors.
 
 ----
 var undirected= new UndirectedGraph<String>();
@@ -9,21 +9,27 @@ var directed = new DirectedGraph<String>();
 
 == ids
 
-The generic parameter represents all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
+The generic parameter `<ID>` represents the type for all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode and it is highly suggested that the id be an immutable type. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
 
 ----
 var undirected = new UndirectedGraph<String>("undirected");
 directed.id("directed");
 ----
 
-Vertices require and id which is set when creating a vertex using a `vertex` method on the `Graph` object.
+The graph id may also be changed.
+
+----
+graph.id("workflow");
+----
+
+Vertices require and id while an id is optional in edges. The id is set when creating a vertex using a `vertex` method on the `Graph` object.
 
 ----
 graph.vertex("A");
-graph.vertex("B");
+graph.getVertex("B");
 ----
 
-Edges have an optional id which may be set after creating an edge using an `edge` method on the `Graph` object.
+As with graphs Edges have an optional id which may be set after creating an edge using an `edge` method on the `Graph` object.
 
 ----
 graph.edge("A", "B").id("id");
