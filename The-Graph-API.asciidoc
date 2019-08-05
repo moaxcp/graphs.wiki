@@ -7,7 +7,7 @@ var undirected= new UndirectedGraph<String>();
 var directed = new DirectedGraph<String>();
 ----
 
-== vertices and edges
+== creating elements
 
 Verticex and edge elements are added to the graph through `vertex` and `edge` methods. Elements may also be found using the `find` methods. There are two important types of element creation methods. First there are the methods which return the `Graph`. These methods allow the developer to build a graph using method chaining. Then there are methods which return the element. These methods allow the developer to build an element using method chaining.
 
@@ -27,7 +27,7 @@ graph.getVertex("A", "shape", "square").property("color", "blue").connectsTo("B"
 
 This line creates vertex "A" with a property shape set to square. It then adds the property blue to the vertex and adds and edge connecting to "B".
 
-=== find methods
+=== finding elements
 
 Find methods return an Optional that may contain the graph element. `find` methods exist for vertices and edges. The returned optional can be used to perform optional operations on the element.
 
@@ -35,9 +35,18 @@ Find methods return an Optional that may contain the graph element. `find` metho
 findEdge("A", "B").ifPresentOrElse(v -> v.property("count", ((Integer) v.getProperty("count")) + 1), () -> graph.getEdge("A", "B").property("count", Integer.valueOf(0));
 ----
 
-== ids
+=== removing elements
 
-The generic parameter `<ID>` represents the type for all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode and it is highly suggested that the id be an immutable type. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
+Elements can be removed using the `remove` methods.
+
+----
+graph.removeVertex("A");
+graph.removeEdge("B", "C");
+----
+
+== graph and element ids
+
+The generic parameter `<ID>` in `Graph<ID>` represents the type for all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode and it is highly suggested that the id be an immutable type. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
 
 ----
 var undirected = new UndirectedGraph<String>("undirected");
