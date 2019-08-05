@@ -115,3 +115,14 @@ graph.getVertex("A").property("color", "green");
 ----
 
 It is possible to only view the `local` properties of an element by calling the `local()` method or to view the inherited properties by calling inherited().
+
+= events
+
+Events are supported using greenrobot's EventBus. All events are located in the events package. Events are supported by graphs implementing the EventGraph interface. An `EventBus` needs to be passed into the constructors.
+
+----
+var undirected = new UndirectedEventGraph(bus);
+var directed = new DirectedEventGraph(bus);
+----
+
+Creating a graph results in an event. This can be either UndirectedGraphCreated or DirectedGraphCreated being posted to the bus.
