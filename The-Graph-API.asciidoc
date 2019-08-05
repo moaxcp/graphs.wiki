@@ -48,7 +48,7 @@ Graph<String> graph = graph.vertex("A");
 
 These methods allow for different types of method chaining when creating a `Graph`.
 
-`findVertex` will not modify the graph if the vertex does not exist. It allow clients to search for a vertex.
+`findVertex` will not modify the graph if the vertex does not exist. Instead, it will return an Optional containing the vertex. It allow clients to search for a vertex.
 
 ----
 Optional<Vertex<String>> optional = graph.findVertex("A");
@@ -56,7 +56,7 @@ Optional<Vertex<String>> optional = graph.findVertex("A");
 
 === vertex properties
 
-`vertex` and `getVertex` methods are overloaded to accept properties. If the vertex does not already exist it is created with the properties. If the vertex already exists properties may be added or updated when calling these methods.
+`vertex` and `getVertex` methods are overloaded to accept properties. If the vertex does not already exist it is created with the properties. If the vertex already exists properties may be added, removed or updated when calling these methods.
 
 Property methods allow for up to 10 properties to be added as parameters or any number of properties when using a map.
 
@@ -79,7 +79,7 @@ Similar to `findVertex`, `findEdge` allows a client to safely search for an edge
 Optional<Edge<String>> optional = graph.findEdge("A", "B");
 ----
 
-There is also a getEdge method that takes an edge id.
+Since every edge may also have an optional unique id, there is also a getEdge method that takes an edge id and returns and `Optional`.
 
 ----
 directed.getEdge("A", "B").id("id");
