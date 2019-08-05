@@ -50,7 +50,7 @@ The graph id may also be changed.
 graph.id("workflow");
 ----
 
-Vertices require and id while an id is optional in the graph and edges. The id is set when creating a vertex using a `vertex` method on the `Graph` object.
+Vertices require and id while an id is optional in for a graph and edges. The id is set when creating a vertex using a `vertex` method on the `Graph` object.
 
 ----
 graph.vertex("A");
