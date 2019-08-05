@@ -72,59 +72,12 @@ As with graphs edges have an optional id which may be set after creating an edge
 graph.getEdge("A", "B").id("id");
 ----
 
-== graph properties
+== graph and element properties
 
 While vertices and edges have properties so do graphs.
 
 ----
-grpah.property("name", "value");
+graph.property("name", "value");
 ----
 
-== vertex methods
 
-Vertices may only be created from a graph object using `vertex` methods. Once a vertex is created it cannot be used in another graph. The api does not make it possible to share vertex object. If a vertex is removed from the graph it cannot be modified or used to change the graph. Vertex methods are designed to be declarative. If the vertex already exists then the graph may not be changed. There are two groups of vertex methods. `getVertex` and `vertex`. `getVertex` methods return the vertex while `vertex` methods return the graph.
-
-----
-Vertex<String> vertexA = graph.getVertex("A");
-Graph<String> graph = graph.vertex("A");
-----
-
-These methods allow for different types of method chaining when creating a `Graph`.
-
-`findVertex` will not modify the graph if the vertex does not exist. Instead, it will return an Optional containing the vertex. It allow clients to search for a vertex.
-
-----
-Optional<Vertex<String>> optional = graph.findVertex("A");
-----
-
-=== vertex properties
-
-`vertex` and `getVertex` methods are overloaded to accept properties. If the vertex does not already exist it is created with the properties. If the vertex already exists properties may be added, removed or updated when calling these methods.
-
-Property methods allow for up to 10 properties to be added as parameters or any number of properties when using a map.
-
-=== inherited vertex properties
-
-Vertex properties may be added to the graph so that all vertices share the same properties. This allows common properties to be added once for all vertices.
-
-== edge methods
-
-Edge methods use the same concepts as vertex methods. Edges can only be created using edge methods on a graph object. Once an edge is created it cannot be used in another graph. Edges cannot be shared between graphs. If an edge is removed it cannot be modified or used to modify the graph. Edge methods are designed to be declarative. If an edge already exists then the graph may not change. Like vertex there are two groups of edge methods. `getEdge` and `edge`. `getEdge` returns the edge while `edge` returns the graph.
-
-----
-Edge<String> edge = graph.getEdge("A", "B");
-Graph<String> graph = graph.edge("A", "B");
-----
-
-Similar to `findVertex`, `findEdge` allows a client to safely search for an edge without modifying the graph.
-
-----
-Optional<Edge<String>> optional = graph.findEdge("A", "B");
-----
-
-Since every edge may also have an optional unique id, there is also a getEdge method that takes an edge id and returns and `Optional`.
-
-----
-directed.getEdge("A", "B").id("id");
-Optional<Edge<String>> graph.getEdge("id");
-----
