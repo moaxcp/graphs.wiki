@@ -74,10 +74,19 @@ graph.getEdge("A", "B").id("id");
 
 == graph and element properties
 
-While vertices and edges have properties so do graphs.
+Graphs, vertices, and edges have support for properties. Each of these objects have property methods which add properties to the object. Here is an example of each.
 
 ----
-graph.property("name", "value");
+graph.property("name", "workflow");
+graph.getVertex("step1").property("color", "green");
+graph.getEdge("step1", "step2").property("color", "red");
+graph.getVertex("step2").property("color", "grey");
+----
+
+Properties may be added in groups using the overloaded methods. This is an example using an edge but these methods are supported by graph and vertex as well.
+
+----
+graph.getEdge("step1", "step2").property("queueSize", 10, "type", ArrayBlockingQueue.class);
 ----
 
 
