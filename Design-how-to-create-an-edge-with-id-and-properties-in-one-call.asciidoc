@@ -1,0 +1,21 @@
+It is important to be able to create an edge with id and properties in one call for the EventBus. This makes rendering faster and allows events to be grouped together.
+
+= edge method
+
+----
+graph.edge("A", "B", "id");
+----
+
+May create a new edge with id. May change id of existing edge.
+
+----
+graph.edge("A", "B", "id", "name", "value");
+----
+
+May create new edge with id. May create id and create property. May create id and update property. May create id and create property. May update id and update property.
+
+This may be confusing but it does provide the grouping needed. It will overload with the other edge methods because currently all edge methods require an even number of parameters while these methods will always have an odd number.
+
+= edge id methods
+
+id methods may also be added to update properties. Currently there is `getEdge(id)` but it would be possible to add a `edge(id, name, value)` method as well.
