@@ -27,6 +27,14 @@ graph.getVertex("A", "shape", "square").property("color", "blue").connectsTo("B"
 
 This line creates vertex "A" with a property shape set to square. It then adds the property blue to the vertex and adds and edge connecting to "B".
 
+=== find methods
+
+Find methods return an Optional that may contain the graph element. `find` methods exist for vertices and edges. The returned optional can be used to perform optional operations on the element.
+
+----
+findEdge("A", "B").ifPresentOrElse(v -> v.property("count", ((Integer) v.getProperty("count")) + 1), () -> graph.getEdge("A", "B").property("count", Integer.valueOf(0));
+----
+
 == ids
 
 The generic parameter `<ID>` represents the type for all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode and it is highly suggested that the id be an immutable type. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
