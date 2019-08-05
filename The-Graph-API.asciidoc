@@ -7,6 +7,26 @@ var undirected= new UndirectedGraph<String>();
 var directed = new DirectedGraph<String>();
 ----
 
+== vertices and edges
+
+Verticex and edge elements are added to the graph through `vertex` and `edge` methods. Elements may also be found using the `find` methods. There are two important types of element creation methods. First there are the methods which return the `Graph`. These methods allow the developer to build a graph using method chaining. Then there are methods which return the element. These methods allow the developer to build an element using method chaining.
+
+=== method chain on graph object
+
+----
+graph.vertex("A").edge("B", "C");
+----
+
+This line creates vertex "A" and then creates edge "B"->"C".
+
+=== method chain on vertex object
+
+----
+graph.getVertex("A", "shape", "square").property("color", "blue").connectsTo("B");
+----
+
+This line creates vertex "A" with a property shape set to square. It then adds the property blue to the vertex and adds and edge connecting to "B".
+
 == ids
 
 The generic parameter `<ID>` represents the type for all identifier in the graph. All identifiers for vertices, edges, and the id for the graph must be the same type. Ids must correctly implement equals and hashcode and it is highly suggested that the id be an immutable type. In this example `undirected` and `directed` have an optional id that is not set. The id can be passed into the constructor or set by calling the `id` method.
@@ -22,17 +42,17 @@ The graph id may also be changed.
 graph.id("workflow");
 ----
 
-Vertices require and id while an id is optional in edges. The id is set when creating a vertex using a `vertex` method on the `Graph` object.
+Vertices require and id while an id is optional in the graph and edges. The id is set when creating a vertex using a `vertex` method on the `Graph` object.
 
 ----
 graph.vertex("A");
 graph.getVertex("B");
 ----
 
-As with graphs Edges have an optional id which may be set after creating an edge using an `edge` method on the `Graph` object.
+As with graphs edges have an optional id which may be set after creating an edge using the `getEdge` method on the `Graph` object.
 
 ----
-graph.edge("A", "B").id("id");
+graph.getEdge("A", "B").id("id");
 ----
 
 == graph properties
